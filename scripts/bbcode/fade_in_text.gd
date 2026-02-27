@@ -9,17 +9,21 @@ var shuffled = false
 func _process_custom_fx(char_fx: CharFXTransform) -> bool:
 	var speed = char_fx.env.get("speed", 10)
 	var start_index = char_fx.env.get("start", -1)
-	if start_index <= -1:
-		start_index = floor(char_fx.elapsed_time  * speed - char_fx.relative_index) #- char_fx.relative_index
-	if start_index > char_fx.range.y:
+	var initial_delay = char_fx.env.get("delay", 0)
+	if char_fx.elapsed_time > char_fx.range.y:
 		return true
-	if char_fx.relative_index > start_index + 2 :#|| char_fx.relative_index  :
+	if start_index <= -1:
+		start_index = floor(char_fx.elapsed_time * speed) - char_fx.relative_index - initial_delay #- char_fx.relative_index
+	if char_fx.relative_index > start_index + 3 :#|| char_fx.relative_index  :
 		char_fx.color.a = 0
+	if char_fx.relative_index == start_index + 3:
+		char_fx.color.a = randf_range(0.3, 0.9) if (char_fx.env.get("random", true)) else 0.2
 	if char_fx.relative_index == start_index + 2:
-		char_fx.color.a = 0.5
+		char_fx.color.a = randf_range(0.1, 0.5) if (char_fx.env.get("random", true)) else 0.5
 	if char_fx.relative_index == start_index + 1:
-		char_fx.color.a = 0.75
+		char_fx.color.a = randf_range(0.1, 0.75) if (char_fx.env.get("random", true)) else 0.75
 	if(char_fx.relative_index <= start_index):
+		
 		char_fx.color.a = 1
 	#print(start_index)
 	return true
