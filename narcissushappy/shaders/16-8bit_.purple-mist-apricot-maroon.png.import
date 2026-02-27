@@ -1,0 +1,26 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+uid="uid://d3haal4h5guo5"
+path="res://.godot/imported/16-8bit_.purple-mist-apricot-maroon.png-96a637d477f73fa16779264a2daf0335.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://shaders/16-8bit_.purple-mist-apricot-maroon.png"
+dest_files=["res://.godot/imported/16-8bit_.purple-mist-apricot-maroon.png-96a637d477f73fa16779264a2daf0335.ctex3d"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=256
+slices/vertical=16

@@ -1,0 +1,359 @@
+[gd_scene load_steps=40 format=3 uid="uid://uweyvxp25kjr"]
+
+[ext_resource type="Shader" uid="uid://d31egr0xfcsfo" path="res://warped_fractal_noise.gdshader" id="1_jqebo"]
+[ext_resource type="Shader" uid="uid://gwengh0hom8h" path="res://shaders/god_rays.gdshader" id="2_eimxu"]
+[ext_resource type="Shader" uid="uid://bmnydt4dx0xws" path="res://shaders/binary.gdshader" id="3_pawlg"]
+[ext_resource type="Texture2D" uid="uid://cysdg2lvcnra1" path="res://debug_sprites/flowers.png" id="4_mkmo2"]
+[ext_resource type="Texture2D" uid="uid://cnta1xl5utm8" path="res://debug_sprites/narcissus_front.png" id="5_hvr78"]
+[ext_resource type="Texture2D" uid="uid://dja8mn5oo5i0e" path="res://icon.svg" id="6_fdgjc"]
+[ext_resource type="Script" uid="uid://ckqykbqvvpc0d" path="res://scripts/bbcode/fade_in_text.gd" id="7_e2cli"]
+[ext_resource type="Shader" uid="uid://cfnm1kyuyijly" path="res://shaders/distance_transform.gdshader" id="8_mkmo2"]
+[ext_resource type="Shader" uid="uid://b24obeb0jtlv6" path="res://shaders/pixel_water.gdshader" id="8_w2s4j"]
+[ext_resource type="Shader" uid="uid://cs7e8f1gwqwld" path="res://shaders/puppy_dither__.gdshader" id="9_gxfug"]
+[ext_resource type="Texture2D" uid="uid://ce48tduxdchen" path="res://debug_sprites/narcissus_close_up.png" id="9_hvr78"]
+[ext_resource type="Texture2D" uid="uid://crct547bwv8p6" path="res://debug_sprites/narciss_1.png" id="10_fdgjc"]
+[ext_resource type="CompressedTexture3D" uid="uid://5bvwjgn58in1" path="res://debug_sprites/LUT16x1.png" id="10_onwi4"]
+[ext_resource type="Shader" uid="uid://boasejv6m540n" path="res://shaders/wave_distortion_post_p.gdshader" id="11_8jol2"]
+[ext_resource type="Shader" uid="uid://t0ljxn1cbbpt" path="res://shaders/dither.gdshader" id="12_djwvm"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ohb0"]
+noise_type = 3
+seed = 630
+frequency = 0.0009
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n11w8"]
+invert = true
+seamless = true
+seamless_blend_skirt = 0.351
+noise = SubResource("FastNoiseLite_2ohb0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rm5ne"]
+shader = ExtResource("1_jqebo")
+shader_parameter/speed = -0.36
+shader_parameter/pixelation = 35.145
+shader_parameter/zoom = 1.075
+shader_parameter/gradient_pixelation = 0.092
+shader_parameter/background_threshold = 0.0
+shader_parameter/color_low_threshold = 0.273
+shader_parameter/color_mid_threshold = 0.497
+shader_parameter/color_low = Color(0.127332, 0.0701025, 0.365758, 1)
+shader_parameter/color_mid = Color(0.0824508, 0.438345, 0.545339, 1)
+shader_parameter/color_high = Color(0.811397, 0.813995, 0.210042, 1)
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_n11w8")
+shader_parameter/debug_min = -10.0
+shader_parameter/debug_max = 10.0
+shader_parameter/debug_speed = 0.5
+shader_parameter/debug_debug = 7.6
+
+[sub_resource type="Gradient" id="Gradient_rm5ne"]
+offsets = PackedFloat32Array(0.528455, 0.98374)
+colors = PackedColorArray(0.262458, 0.157731, 0.746653, 1, 0.72648, 0.759389, 0.117299, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6op7s"]
+gradient = SubResource("Gradient_rm5ne")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4f031"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dn8vw"]
+noise = SubResource("FastNoiseLite_4f031")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3q64"]
+shader = ExtResource("2_eimxu")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_dn8vw")
+shader_parameter/gradient = SubResource("GradientTexture1D_6op7s")
+shader_parameter/spread = 0.685
+shader_parameter/cutoff = 0.63
+shader_parameter/size = 0.84
+shader_parameter/speed = 0.855
+shader_parameter/ray1_density = 9.01
+shader_parameter/ray2_density = 6.7
+shader_parameter/ray2_intensity = 0.83
+shader_parameter/core_intensity = -0.88
+shader_parameter/hdr = false
+shader_parameter/seed = 10.69
+shader_parameter/_blur_amount = 10.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6op7s"]
+shader = ExtResource("3_pawlg")
+shader_parameter/overlay_texture = ExtResource("4_mkmo2")
+shader_parameter/range = 0.57
+shader_parameter/speed = 0.44
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_soqm1"]
+noise_type = 3
+seed = 630
+frequency = 0.0009
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4f031"]
+invert = true
+seamless = true
+seamless_blend_skirt = 0.351
+noise = SubResource("FastNoiseLite_soqm1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0a3d"]
+shader = ExtResource("1_jqebo")
+shader_parameter/speed = -0.36
+shader_parameter/pixelation = 2.35
+shader_parameter/zoom = 0.805
+shader_parameter/gradient_pixelation = 0.092
+shader_parameter/background_threshold = 0.0
+shader_parameter/color_low_threshold = 0.176
+shader_parameter/color_mid_threshold = 0.497
+shader_parameter/color_low = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.0634018, 0.30505, 0.592022, 1)
+shader_parameter/color_high = Color(0.811397, 0.813995, 0.210042, 1)
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_4f031")
+shader_parameter/debug_min = -10.0
+shader_parameter/debug_max = 10.0
+shader_parameter/debug_speed = 0.5
+shader_parameter/debug_debug = 7.6
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_h0yud"]
+script = ExtResource("7_e2cli")
+metadata/_custom_type_script = "uid://ckqykbqvvpc0d"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e2cli"]
+noise_type = 3
+seed = 3
+frequency = 0.0113
+fractal_type = 2
+fractal_lacunarity = 5.615
+fractal_gain = 1.04
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1oi5i"]
+noise = SubResource("FastNoiseLite_e2cli")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w2s4j"]
+shader = ExtResource("8_mkmo2")
+shader_parameter/treshold_a = 0.2
+shader_parameter/treshold_b = 0.4
+shader_parameter/speed = 0.19
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1oi5i")
+shader_parameter/corruption_texture = ExtResource("9_hvr78")
+shader_parameter/debug = 5.8
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_flq7d"]
+noise_type = 3
+frequency = 0.0126
+fractal_octaves = 2
+fractal_lacunarity = 1.27
+fractal_gain = -0.91
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1lj5n"]
+seamless_blend_skirt = 0.433
+noise = SubResource("FastNoiseLite_flq7d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq2bt"]
+shader = ExtResource("8_w2s4j")
+shader_parameter/transparency = 0.497
+shader_parameter/color0 = Color(0.00256214, 0, 0.543008, 1)
+shader_parameter/color1 = Color(0.247667, 9.49138e-05, 0.845409, 1)
+shader_parameter/color2 = Color(0.278484, 0.431952, 0.988931, 1)
+shader_parameter/color3 = Color(0.632747, 0.792131, 0.966754, 1)
+shader_parameter/thresholds = PackedFloat32Array(0.405, 0.51, 0.675)
+shader_parameter/wave_speed = 0.875
+shader_parameter/wave_freq = 0.1
+shader_parameter/wave_width = 0.1
+shader_parameter/Direction = Vector2(0, -1)
+shader_parameter/Speed = -33.04
+shader_parameter/OCTAVE = 5
+shader_parameter/pixel_size = 255
+shader_parameter/dithering = 2.195
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1lj5n")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0yud"]
+shader = ExtResource("9_gxfug")
+shader_parameter/resolution_downsampling = 12.3
+shader_parameter/bit_depth = 18.0
+shader_parameter/mix_amount = 0.41
+shader_parameter/color_pallette = ExtResource("10_onwi4")
+shader_parameter/lookupSize = 1.55
+shader_parameter/errorCarry = 0.965
+shader_parameter/use_l = false
+shader_parameter/use_c = false
+shader_parameter/use_h = false
+shader_parameter/steps_l = 50.0
+shader_parameter/level_c = 4.462
+shader_parameter/level_h = 0.017
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fitdw"]
+shader = ExtResource("11_8jol2")
+shader_parameter/wave_speed = 1.39
+shader_parameter/wave_freq = 3.8
+shader_parameter/wave_width = 0.655
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn8vw"]
+shader = ExtResource("12_djwvm")
+shader_parameter/colors = 4.276
+shader_parameter/dither = 0.323
+shader_parameter/wave_speed = 1.39
+shader_parameter/wave_freq = 3.8
+shader_parameter/wave_width = 0.655
+
+[sub_resource type="SystemFont" id="SystemFont_mkmo2"]
+font_names = PackedStringArray("Bl Mindfuck")
+
+[sub_resource type="SystemFont" id="SystemFont_hvr78"]
+font_names = PackedStringArray("Angel", "Fragmenta")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WaterBG" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_rm5ne")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -18.0
+offset_right = 38.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Light" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_x3q64")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NarcissusCloseUp" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_6op7s")
+position = Vector2(554, 303)
+scale = Vector2(0.346875, 0.363542)
+texture = ExtResource("5_hvr78")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_e0a3d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Icon" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(105, 161)
+texture = ExtResource("6_fdgjc")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1299.0
+offset_top = 78.0
+offset_right = 1665.0
+offset_bottom = 329.0
+bbcode_enabled = true
+custom_effects = [SubResource("RichTextEffect_h0yud")]
+
+[node name="Narciss" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_w2s4j")
+position = Vector2(578, 327)
+texture = ExtResource("10_fdgjc")
+
+[node name="WaterFG" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_sq2bt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -81.0
+offset_right = 152.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect4" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_h0yud")
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 647.0
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect5" type="ColorRect" parent="."]
+visible = false
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fitdw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -85.0
+offset_right = 108.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sway" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_dn8vw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -81.0
+offset_right = 130.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.823529, 0.129412, 0.121569, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_mkmo2")
+theme_override_font_sizes/normal_font_size = 134
+bbcode_enabled = true
+text = "[wave amp=5.0 freq=15.0 connected=0][shake rate=8.0 level=2 connected=0]ONE MUST IMAGINE NARICISSUS HAPPY"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.944542, 0.964391, 0.536269, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_hvr78")
+theme_override_font_sizes/normal_font_size = 129
+bbcode_enabled = true
+text = "[wave amp=5.0 freq=15.0 connected=0][shake rate=8.0 level=2 connected=0]ONE MUST IMAGINE NARICISSUS HAPPY"
+fit_content = true
+horizontal_alignment = 1
