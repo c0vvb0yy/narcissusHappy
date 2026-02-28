@@ -7,16 +7,17 @@ var thoughts := [
 ]
 
 var current_thought = 0
-@export var time_window := 20.0
-@export var speed := 10.0
+@export var time_window := 2.6
 var counter = 0.0
+
+@onready var label : RichTextLabel = $Control/BGText
 
 func _ready():
 	set_bg_text()
 
 func _process(delta):
-	counter += delta / speed
-	if counter >= time_window:
+	counter += delta
+	if counter >= time_window :
 		if(current_thought < thoughts.size()-1):
 			current_thought += 1
 		else: current_thought = 0
@@ -26,9 +27,8 @@ func _process(delta):
 		
 
 func set_bg_text():
-	$Control/BGText.text = "[fadeIn start=-1 speed=15 random=false]One must imagine Narcissus happy[/fadeIn]\n\n[fadeIn start=-1 speed=12 delay=55 random=true]"+thoughts[current_thought]+"[/fadeIn]"
-
-
-func _on_bg_text_finished():
-	print("finished!")
-	pass # Replace with function body.
+	label.text = "[fadeIn start=-1 speed=15 random=false]One must imagine Narcissus happy[/fadeIn]\n\n[fadeIn start=-1 speed=15 delay=65 random=true]"+thoughts[current_thought]+"[/fadeIn]"
+	print(label.get_parsed_text())
+	print(label.get_parsed_text().length())
+	print(label.get_parsed_text().length() * 0.14)
+	time_window = label.get_parsed_text().length() * 0.14
