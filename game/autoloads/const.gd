@@ -18,6 +18,7 @@ const BACKGROUND_ROOT := "res://game/backgrounds/"
 const BACKGROUND_DEFAULT := "void.png"
 const BACKGROUND_SKYLINE := "skyline.png"
 const BACKGROUND_WATER := "water.tscn"
+const BACKGROUND_BLACK := "black.png"
 
 const MUSIC_ROOT := "res://game/sounds/music/"
 const MUSIC_DEFAULT := "Loyalty Freak Music - CHILL FOR REAL ! - 06 Vroom Vroom Heart Heart -blob_0w0-​.ogg"

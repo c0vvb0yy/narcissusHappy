@@ -589,3 +589,7 @@ func use_ui(id: float) -> bool:
 func imagine_narcissus_happy(about: String) -> bool:
 	%Background.get_child(0).set_bg_text(about)
 	return false
+
+func text_visible(visible: bool) -> bool:
+	Parser.line_reader._line_data.set("content", {})
+	return false

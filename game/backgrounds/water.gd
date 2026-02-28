@@ -28,7 +28,4 @@ func _process(delta):
 
 func set_bg_text():
 	label.text = "[fadeIn start=-1 speed=15 random=false]One must imagine Narcissus happy[/fadeIn]\n\n[fadeIn start=-1 speed=15 delay=65 random=true]"+thoughts[current_thought]+"[/fadeIn]"
-	print(label.get_parsed_text())
-	print(label.get_parsed_text().length())
-	print(label.get_parsed_text().length() * 0.14)
 	time_window = label.get_parsed_text().length() * 0.14
